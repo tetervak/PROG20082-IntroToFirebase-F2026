@@ -7,4 +7,9 @@
                  start-page="firebase-lesson-4.md">
 
     <toc-element topic="firebase-lesson-4.md"/>
+    <toc-element topic="Lesson-4-Part-1.md"/>
+    <toc-element topic="Lesson-4-Part-2.md"/>
+    <toc-element topic="Lesson-4-Part-3.md"/>
+    <toc-element topic="Lesson-4-Part-4.md"/>
+    <toc-element topic="Lesson-4-Part-5.md"/>
 </instance-profile>
