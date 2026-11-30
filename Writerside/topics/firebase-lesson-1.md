@@ -9,4 +9,4 @@
 3. Isolate Firebase SDK dependencies behind a Repository interface using Koin.
 4. Convert a callback-based listener (`AuthStateListener`) into a reactive Kotlin `Flow` using `callbackFlow`.
 
----``
+---

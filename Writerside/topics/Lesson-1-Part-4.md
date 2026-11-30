@@ -1,4 +1,4 @@
-# Part 4: Implementing `AuthRepository` with `callbackFlow` (35 mins)
+# Part 4: Implementing AuthRepository with callbackFlow (35 mins)
 
 Firebase Auth notifies the app of login/logout events using a traditional callback interface: `FirebaseAuth.AuthStateListener`. To integrate this cleanly with Compose and Coroutines, we bridge the callback into a cold `Flow` using `callbackFlow`.
 
@@ -10,7 +10,7 @@ Firebase Auth notifies the app of login/logout events using a traditional callba
 
 ```kotlin
 package com.example.app.data.repository
-
+ 
 import com.example.app.domain.model.AuthUser
 import com.example.app.domain.repository.AuthRepository
 import com.google.firebase.auth.FirebaseAuth
