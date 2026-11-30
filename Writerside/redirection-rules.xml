@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rules SYSTEM "https://resources.jetbrains.com/writerside/1.0/redirection-rules.dtd">
+<rules>
+    <!-- format is as follows
+    <rule id="<unique id>">
+        <accepts>page.html</accepts>
+    </rule>
+    -->
+    <rule id="11286162">
+        <description>Created after removal of "Appendix: Compose Code for Lecture 1" from Firebase - Lesson 1
+        </description>
+        <accepts>Compose-Code-for-Lecture-1.html</accepts>
+    </rule>
+    <rule id="684637c4">
+        <description>
+            <![CDATA[Created after removal of "<Compose-Code-for-Lecture-2.md>" from Firebase - Lesson 2]]></description>
+        <accepts>Compose-Code-for-Lecture-2.html</accepts>
+    </rule>
+</rules>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="f-l2"
+                 name="Firebase - Lesson 2"
+                 start-page="firebase-lesson-2.md">
+
+    <toc-element topic="firebase-lesson-2.md"/>
+    <toc-element topic="Lesson-2-Part-1.md"/>
+    <toc-element topic="Lesson-2-Part-2.md"/>
+    <toc-element topic="Lesson-2-Part-3.md"/>
+    <toc-element topic="Lesson-2-Part-4.md"/>
+    <toc-element topic="Lesson-2-Part-5.md"/>
+    <toc-element topic="Lesson-2-Part-6.md"/>
+    <toc-element topic="Lecture-2-Part-7.md"/>
+</instance-profile>

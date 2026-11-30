@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="f-l3"
+                 name="Firebase - Lesson 3"
+                 start-page="firebase-lesson-3.md">
+
+    <toc-element topic="firebase-lesson-3.md"/>
+</instance-profile>

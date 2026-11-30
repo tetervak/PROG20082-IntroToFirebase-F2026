@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="itf"
+                 name="Introduction to Firebase"
+                 start-page="introduction-to-firebase.md">
+
+    <toc-element topic="introduction-to-firebase.md"/>
+</instance-profile>
