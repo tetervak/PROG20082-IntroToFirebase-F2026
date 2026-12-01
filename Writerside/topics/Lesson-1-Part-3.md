@@ -3,7 +3,7 @@
 If your ViewModel holds a `FirebaseUser`, you cannot easily write unit tests without mocking the Firebase SDK. Instead, define a plain Kotlin domain model and a repository interface.
 
 ```kotlin
-package com.example.app.domain.model
+package ca.tetervak.firebaselessons.domain.model
 
 data class AuthUser(
     val uid: String,
@@ -13,9 +13,9 @@ data class AuthUser(
 ```
 
 ```kotlin
-package com.example.app.domain.repository
+package ca.tetervak.firebaselessons.domain.repository
 
-import com.example.app.domain.model.AuthUser
+import ca.tetervak.firebaselessons.domain.model.AuthUser
 import kotlinx.coroutines.flow.Flow
 
 interface AuthRepository {

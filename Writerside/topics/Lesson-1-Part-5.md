@@ -1,13 +1,13 @@
-# Part 5: Koin Dependency Injection Module (15 mins)
+# Part 6: Koin Dependency Injection Module (15 mins)
 
 Keep Firebase wiring isolated in its own Koin module. This makes it trivial to swap `FirebaseAuthRepository` for a `FakeAuthRepository` during testing or previewing.
 
 ```kotlin
-package com.example.app.di
+package ca.tetervak.firebaselessons.di
 
-import com.example.app.data.repository.FirebaseAuthRepository
-import com.example.app.domain.repository.AuthRepository
-import com.example.app.ui.auth.AuthViewModel
+import ca.tetervak.firebaselessons.data.repository.FirebaseAuthRepository
+import ca.tetervak.firebaselessons.domain.repository.AuthRepository
+import ca.tetervak.firebaselessons.ui.auth.AuthViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
@@ -31,7 +31,7 @@ val appModule = module {
 Register both modules in your `Application` class:
 
 ```kotlin
-class MyApplication : Application() {
+class FirebaseLessonsApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         startKoin {

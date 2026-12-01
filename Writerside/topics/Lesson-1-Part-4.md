@@ -9,10 +9,10 @@ Firebase Auth notifies the app of login/logout events using a traditional callba
 3. **Clean up:** `awaitClose { ... }` suspends until the collector cancels (e.g., ViewModel is cleared) and removes the listener—preventing memory leaks.
 
 ```kotlin
-package com.example.app.data.repository
+package ca.tetervak.firebaselessons.data.repository
  
-import com.example.app.domain.model.AuthUser
-import com.example.app.domain.repository.AuthRepository
+import ca.tetervak.firebaselessons.domain.model.AuthUser
+import ca.tetervak.firebaselessons.domain.repository.AuthRepository
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import kotlinx.coroutines.channels.awaitClose

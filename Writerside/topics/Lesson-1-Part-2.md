@@ -21,6 +21,8 @@ Add these entries to the corresponding sections of your existing version catalog
 googleServices = "4.4.2"
 firebaseBom = "33.6.0"
 coroutinesPlayServices = "1.9.0"
+koin = "4.2.2"
+
 
 [libraries]
 # ... existing libraries
@@ -28,10 +30,19 @@ firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.r
 # No version.ref needed—managed by firebase-bom
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesPlayServices" }
+# Koin libs
+koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin" }
+koin-android = { module = "io.insert-koin:koin-android" } # Android app module only
+koin-compose = { module = "io.insert-koin:koin-compose" }
+koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel" }
+koin-compose-viewmodel-navigation = { module = "io.insert-koin:koin-compose-viewmodel-navigation" }
+
 
 [plugins]
 # ... existing plugins
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+# serialization for the navigation
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 ```
 
@@ -47,6 +58,7 @@ plugins {
     alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.google.services) apply false
+    alias(libs.plugins.kotlin.serialization)
 }
 
 ```
@@ -74,6 +86,14 @@ dependencies {
 
     // Bridges Google Play Services Task<T> APIs to Kotlin Coroutines (.await())
     implementation(libs.kotlinx.coroutines.play.services)
+
+    // Koin libs
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)
+    implementation(libs.koin.compose)
+    implementation(libs.koin.compose.viewmodel)
+    implementation(libs.koin.compose.viewmodel.navigation)
+
 }
 
 ```

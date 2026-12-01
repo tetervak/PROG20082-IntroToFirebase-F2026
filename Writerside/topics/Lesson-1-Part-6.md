@@ -1,16 +1,17 @@
-# Part 6: ViewModel & Auth-Driven Compose UI (20 mins)
+# Part 5: ViewModel & Auth-Driven Compose UI (20 mins)
 
 ### 1. ViewModel
 
 The `AuthViewModel` converts the repository's cold `Flow<AuthUser?>` into a hot `StateFlow` using `stateIn` and manages form loading/error states.
 
 ```kotlin
-package com.example.app.ui.auth
+package ca.tetervak.firebaselessons.ui.auth
+
+import ca.tetervak.firebaselessons.domain.model.AuthUser
+import ca.tetervak.firebaselessons.domain.repository.AuthRepository
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.app.domain.model.AuthUser
-import com.example.app.domain.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -75,7 +76,7 @@ Because `currentUser` is a reactive `StateFlow`, the UI automatically switches b
 
 ```kotlin
 @Composable
-fun AppRoot(viewModel: AuthViewModel = koinViewModel()) {
+fun AppRootScreen(viewModel: AuthViewModel = koinViewModel()) {
     val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
