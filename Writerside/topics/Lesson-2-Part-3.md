@@ -7,7 +7,7 @@ To keep our domain layer free of Firebase imports, we separate the **Firestore D
 ### Domain Model (Pure Kotlin)
 
 ```kotlin
-package com.example.app.domain.model
+package ca.tetervak.firebaselessons.domain.model
 
 data class Note(
     val id: String = "",
@@ -22,12 +22,13 @@ data class Note(
 ### Firestore DTO (Data Layer)
 
 ```kotlin
-package com.example.app.data.model
+package ca.tetervak.firebaselessons.data.model
 
-import com.example.app.domain.model.Note
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentId
 import com.google.firebase.firestore.ServerTimestamp
+
+import ca.tetervak.firebaselessons.domain.model.Note
 
 data class NoteDto(
     @DocumentId

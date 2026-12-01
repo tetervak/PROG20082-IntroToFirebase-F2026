@@ -1,59 +1,25 @@
 # Part 5: Updating Koin DI & ViewModel (20 mins)
 
-### Koin Module (`di/FirebaseModule.kt`)
-
-Extend the `firebaseModule` from Lecture 1 to provide `FirebaseFirestore` and `NoteRepository`:
-
-```kotlin
-package com.example.app.di
-
-import com.example.app.data.repository.FirebaseAuthRepository
-import com.example.app.data.repository.FirestoreNoteRepository
-import com.example.app.domain.repository.AuthRepository
-import com.example.app.domain.repository.NoteRepository
-import com.example.app.ui.auth.AuthViewModel
-import com.example.app.ui.notes.NoteViewModel
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.firestore
-import org.koin.core.module.dsl.viewModel
-import org.koin.dsl.module
-
-val firebaseModule = module {
-    single<FirebaseAuth> { Firebase.auth }
-    single<FirebaseFirestore> { Firebase.firestore }
-
-    single<AuthRepository> { FirebaseAuthRepository(auth = get()) }
-    single<NoteRepository> { FirestoreNoteRepository(firestore = get()) }
-}
-
-val appModule = module {
-    viewModel { AuthViewModel(authRepository = get()) }
-    viewModel { NoteViewModel(noteRepository = get(), authRepository = get()) }
-}
-
-```
 
 ### ViewModel (`ui/notes/NoteViewModel.kt`)
 
 With one-shot CRUD, the ViewModel explicitly reloads the list after each mutation (we will replace this manual refresh with real-time `Flow` listeners in Lecture 3).
 
 ```kotlin
-package com.example.app.ui.notes
+package ca.tetervak.firebaselessons.ui.notes
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.app.domain.model.Note
-import com.example.app.domain.repository.AuthRepository
-import com.example.app.domain.repository.NoteRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
+import ca.tetervak.firebaselessons.domain.model.Note
+import ca.tetervak.firebaselessons.domain.repository.AuthRepository
+import ca.tetervak.firebaselessons.domain.repository.NoteRepository
 
 data class NoteListUiState(
     val notes: List<Note> = emptyList(),
@@ -111,7 +77,42 @@ class NoteViewModel(
         }
     }
 }
-
 ```
 
+
+### Koin Module (`di/FirebaseModule.kt`)
+
+Extend the `firebaseModule` from Lecture 1 to provide `FirebaseFirestore` and `NoteRepository`:
+
+```kotlin
+package com.example.app.di
+
+import com.example.app.data.repository.FirebaseAuthRepository
+import com.example.app.data.repository.FirestoreNoteRepository
+import com.example.app.domain.repository.AuthRepository
+import com.example.app.domain.repository.NoteRepository
+import com.example.app.ui.auth.AuthViewModel
+import com.example.app.ui.notes.NoteViewModel
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.firestore
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
+
+val firebaseModule = module {
+    single<FirebaseAuth> { Firebase.auth }
+    single<FirebaseFirestore> { Firebase.firestore }
+
+    single<AuthRepository> { FirebaseAuthRepository(auth = get()) }
+    single<NoteRepository> { FirestoreNoteRepository(firestore = get()) }
+}
+
+val appModule = module {
+    viewModel { AuthViewModel(authRepository = get()) }
+    viewModel { NoteViewModel(noteRepository = get(), authRepository = get()) }
+}
+
+```
 ---

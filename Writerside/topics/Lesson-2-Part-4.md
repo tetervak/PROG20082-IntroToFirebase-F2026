@@ -3,9 +3,9 @@
 ### Repository Interface
 
 ```kotlin
-package com.example.app.domain.repository
+package ca.tetervak.firebaselessons.domain.repository
 
-import com.example.app.domain.model.Note
+import ca.tetervak.firebaselessons.domain.model.Note
 
 interface NoteRepository {
     suspend fun getNotes(userId: String): Result<List<Note>>
@@ -21,17 +21,18 @@ interface NoteRepository {
 Using `kotlinx-coroutines-play-services`, every Firestore `Task<T>` converts cleanly into a suspending call with `.await()`.
 
 ```kotlin
-package com.example.app.data.repository
+package ca.tetervak.firebaselessons.data.repository
 
-import com.example.app.data.model.NoteDto
-import com.example.app.data.model.toDomainModel
-import com.example.app.data.model.toDto
-import com.example.app.domain.model.Note
-import com.example.app.domain.repository.NoteRepository
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.toObjects
 import kotlinx.coroutines.tasks.await
+
+import ca.tetervak.firebaselessons.data.model.NoteDto
+import ca.tetervak.firebaselessons.data.model.toDomainModel
+import ca.tetervak.firebaselessons.data.model.toDto
+import ca.tetervak.firebaselessons.domain.model.Note
+import ca.tetervak.firebaselessons.domain.repository.NoteRepository
 
 class FirestoreNoteRepository(
     private val firestore: FirebaseFirestore
